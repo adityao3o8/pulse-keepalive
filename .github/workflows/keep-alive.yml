@@ -1,0 +1,19 @@
+name: Keep Pulse Services Alive
+on:
+  schedule:
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping CRM Backend
+        run: |
+          response=$(curl -s -o /dev/null -w "%{http_code}" https://pulse-backend-2.onrender.com/health)
+          echo "CRM status: $response"
+
+      - name: Ping Channel Service
+        run: |
+          response=$(curl -s -o /dev/null -w "%{http_code}" https://pulse-channel.onrender.com/health)
+          echo "Channel status: $response"
