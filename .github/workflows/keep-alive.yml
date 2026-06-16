@@ -1,7 +1,7 @@
 name: Keep Pulse Services Alive
 on:
   schedule:
-    - cron: '*/14 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 jobs:
